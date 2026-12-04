@@ -106,13 +106,6 @@ body {
   color: #3a1a07;
   text-shadow: 0 1px 0 rgba(255,225,180,.7), 0 -1px 0 rgba(0,0,0,.35);
 }
-.valv__liten {
-  display: block;
-  font-size: .8rem;
-  letter-spacing: .3em;
-  text-transform: uppercase;
-  opacity: .8;
-}
 .valv__under {
   margin: .3rem 0 0;
   font-style: italic;
