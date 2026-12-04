@@ -1,0 +1,10 @@
+{
+  "name": "bus-o-meter",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Har din text glimten i ögat? En regelbaserad busighetsmätare för bibliotekstexter.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}
