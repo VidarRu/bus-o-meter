@@ -152,21 +152,22 @@ export const TILLTAL_VI = ['vi', 'oss', 'vår', 'vårt', 'våra'];
 // Uppmaningar – verb i början av en mening.
 export const UPPMANINGAR = [
   'kom', 'ta', 'häng', 'testa', 'prova', 'låna', 'upptäck', 'lyssna', 'kika',
-  'titta', 'spana', 'följ', 'skriv', 'läs', 'gör', 'bygg', 'missa', 'passa',
+  'titta', 'spana', 'följ', 'skriv', 'läs', 'gör', 'bygg', 'passa',
   'boka', 'anmäl', 'hoppa', 'dyk', 'glöm', 'tänk', 'föreställ', 'upplev',
   'lär', 'rita', 'spela', 'sjung', 'dansa', 'skratta', 'möt', 'träffa',
   'gissa', 'kolla', 'låt', 'släng', 'smyg', 'klä', 'sätt',
   'kliv', 'spring', 'vänta', 'hör', 'se', 'fixa', 'pyssla', 'mys', 'slå',
+  'skapa', 'bjud', 'välj', 'ladda', 'fira', 'baka', 'klipp', 'limma', 'måla',
 ];
 
 // Vardagsord och talspråk som ger texten värme.
 export const VARDAGSORD = [
   'kul', 'roligt', 'roliga', 'mys', 'mysig*', 'mysa', 'myser', 'fika*', 'grej*', 'typ',
-  'super*', 'jätte*', 'skön*', 'härlig*', 'toppen', 'grymt', 'grym', 'coolt',
+  'super*', 'jätte*', 'skön*', 'toppen', 'grymt', 'grym', 'coolt',
   'cool', 'najs', 'liksom', 'ju', 'haha*', 'hihi*', 'fniss*', 'skratt*',
   'hejsan', 'tjena', 'hallå', 'kompis*', 'nalle*', 'gött', 'gosig*', 'pirr*',
-  'spännand*', 'galen*', 'galna', 'tokig*', 'knasig*', 'busig*', 'bus', 'busa*',
-  'lekfull*', 'sagolik*', 'magisk*', 'hemlig*', 'pyssel*', 'pyssla*', 'kalas*',
+  'galen*', 'galna', 'tokig*', 'knasig*', 'busig*', 'bus', 'busa*',
+  'lekfull*', 'hemlig*', 'pyssel*', 'pyssla*', 'kalas*',
   'godis', 'bulle*', 'kakor', 'monster', 'drak*', 'troll*', 'spök*', 'pirat*',
   'äventyr*', 'snacka*', 'häng', 'hänga', 'hänger', 'nörd*', 'favorit*', 'älska*',
   'massor', 'hur kul', 'så kul', 'klart', 'lagom',
@@ -188,6 +189,97 @@ export const SMAORD = [
   'från', 'under', 'över', 'eller', 'inte', 'också', 'man', 'sig', 'sin',
 ];
 
+// =====================================================================
+//  TRIST TEXT – textsnömos, klyschor och tomma superlativ
+//  Källor: Enchanting Marketing (Weak words), Inc. (Badjectives), True Copy,
+//  Sveriges Kommunikatörer, Buffer/Hootsuite (hooks), Writer's Digest
+//  (Comedy Writing Secrets) och bibliotekets egna erfarenheter.
+// =====================================================================
+
+// Klyschor i evenemangstexter. "råd" visas som tips.
+export const KLYSCHOR = [
+  { hitta: 'fri entré', råd: 'bra info, men säg det med glimt: ”Gratis – plånboken får vila hemma.”' },
+  { hitta: 'gratis inträde', råd: 'bra info, men säg det med glimt: ”Gratis – plånboken får vila hemma.”' },
+  { hitta: 'passar alla åldrar', råd: 'säg vem det passar på riktigt: ”Från 4 år till 104.”' },
+  { hitta: 'för alla åldrar', råd: 'säg vem det passar på riktigt: ”Från 4 år till 104.”' },
+  { hitta: 'varmt välkomna', råd: 'nästan alla texter slutar så. Avsluta med en uppmaning eller en blinkning: ”Vi håller en stol varm åt dig.”' },
+  { hitta: 'hjärtligt välkomna', råd: 'nästan alla texter slutar så. Avsluta med en uppmaning eller en blinkning: ”Vi håller en stol varm åt dig.”' },
+  { hitta: 'alla är välkomna', råd: 'skriv till någon i stället för till alla: ”Du som …”' },
+  { hitta: 'välkomna', råd: 'nästan alla texter slutar så. Avsluta med en uppmaning eller en blinkning: ”Vi håller en stol varm åt dig.”' },
+  { hitta: 'välkommen', råd: 'nästan alla texter säger så. Ge ett konkret skäl att komma i stället.' },
+  { hitta: 'för stora och små', råd: 'alla-texter når ingen. Skriv till någon: ”Du som är fyra och älskar dinosaurier …”' },
+  { hitta: 'för hela familjen', råd: 'alla-texter når ingen. Skriv till någon: ”Ta med farmor – hon får också pyssla.”' },
+  { hitta: 'något för alla', råd: 'alla-texter når ingen. Välj en läsare och prata med hen.' },
+  { hitta: 'missa inte', råd: 'det säger alla. Ge ett konkret skäl att komma i stället.' },
+  { hitta: 'låt fantasin flöda', råd: 'säg vad fantasin ska göra: ”Bygg en raket av äggkartonger.”' },
+  { hitta: 'fyller vi biblioteket med', råd: 'visa ett konkret ögonblick i stället för en hel påse saker.' },
+  { hitta: 'fyller biblioteket med', råd: 'visa ett konkret ögonblick i stället för en hel påse saker.' },
+  { hitta: 'fylld* av', råd: 'visa ett konkret ögonblick i stället för en hel påse saker.' },
+  { hitta: 'fylld* med', råd: 'visa ett konkret ögonblick i stället för en hel påse saker.' },
+  { hitta: 'något helt eget', råd: 'ge ett oväntat exempel: ”… eller visa hur många russin du får in i munnen.”' },
+  { hitta: 'en värld av', råd: 'en slagen fras – beskriv vad som faktiskt händer.' },
+  { hitta: 'kliv in i', råd: 'en slagen fras – beskriv vad som faktiskt händer.' },
+  { hitta: 'dyk ner i', råd: 'en slagen fras – beskriv vad som faktiskt händer.' },
+  { hitta: 'ta chansen', råd: 'en slagen fras – säg vad man faktiskt får.' },
+  { hitta: 'unik möjlighet', råd: 'säg vad som är unikt i stället.' },
+  { hitta: 'skapa minnen', råd: 'vilket minne? Beskriv ögonblicket.' },
+  { hitta: 'minnen för livet', råd: 'vilket minne? Beskriv ögonblicket.' },
+  { hitta: 'mysig stämning', råd: 'vad gör det mysigt? Doft, ljus, ljud?' },
+  { hitta: 'trevlig stämning', råd: 'vad gör det trevligt? Doft, ljus, ljud?' },
+  { hitta: 'god stämning', råd: 'vad gör stämningen god? Visa det.' },
+  { hitta: 'mysig miljö', råd: 'vad gör det mysigt? Doft, ljus, ljud?' },
+  { hitta: 'kom och ha kul', råd: 'visa hur det blir kul i stället för att lova det.' },
+  { hitta: 'ha kul tillsammans', råd: 'visa hur det blir kul i stället för att lova det.' },
+  { hitta: 'boka in datumet', råd: 'en slagen fras – ge ett skäl att boka.' },
+  { hitta: 'spara datumet', råd: 'en slagen fras – ge ett skäl att boka.' },
+  { hitta: 'inga förkunskaper krävs', råd: 'säg det med värme: ”Du behöver inte kunna något – bara vara nyfiken.”' },
+  { hitta: 'ingen förkunskap krävs', råd: 'säg det med värme: ”Du behöver inte kunna något – bara vara nyfiken.”' },
+  { hitta: 'för dig som är intresserad', råd: 'säg vad intresset handlar om: ”Du som läser sista sidan först …”' },
+];
+
+// Tomma superlativ: ord som lovar men inte visar.
+export const TOMMA_SUPERLATIV = [
+  'magi', 'magin', 'magisk*', 'fantastisk*', 'underbar*', 'härlig*', 'spännande',
+  'intressant*', 'inspirerande', 'givande', 'trevlig*', 'unik*', 'sagolik*',
+  'fängslande', 'otrolig*', 'enastående', 'fröjd*', 'ljuvlig*', 'förtrollande',
+  'oförglömlig*', 'minnesvärd*', 'häpnadsväckande',
+];
+
+// Fyllnadsord som späder ut texten.
+export const FYLLNADSORD = [
+  'verkligen', 'faktiskt', 'egentligen', 'helt enkelt', 'väldigt', 'i princip',
+  'på något sätt', 'lite grann', 'otroligt mycket',
+];
+
+// Meningar som börjar med "det finns/det är" – låt någon göra något i stället.
+export const DET_FINNS = ['det finns', 'det är', 'det blir', 'här finns', 'det kommer att finnas', 'det kommer att bli'];
+
+// Svaga verb. En hög andel gör texten stillastående.
+export const SVAGA_VERB = [
+  'är', 'var', 'varit', 'finns', 'fanns', 'funnits', 'har', 'hade', 'haft',
+  'blir', 'blev', 'blivit', 'sker', 'skedde',
+];
+
+// Levande verb och sinnesord ger bilder i huvudet.
+export const LEVANDE_VERB = [
+  'smyg*', 'viska*', 'knapra*', 'susa*', 'slurpa*', 'rusa*', 'kryp*', 'krypa*',
+  'hoppa*', 'klättra*', 'smaska*', 'mumsa*', 'fnittra*', 'vråla*', 'tjuta*',
+  'göm*', 'snoka*', 'tassa*', 'skutta*', 'plaska*', 'klafsa*', 'kladda*',
+  'kludda*', 'klottra*', 'gnola*', 'trumma*', 'stampa*', 'tjuvkika*', 'mumla*',
+  'sörpla*', 'knåpa*', 'snickra*', 'slöjda*', 'jonglera*', 'balansera*',
+  'brottas', 'kittla*', 'pussa*', 'kramas', 'dundra*', 'smälla*', 'fräsa*',
+];
+export const SINNESORD = [
+  'doft*', 'luktar', 'lukta', 'smak*', 'knastr*', 'prassl*', 'kladdig*',
+  'klibbig*', 'gnistr*', 'kanel*', 'pepparkak*', 'nybakad*', 'rykande',
+  'knaprig*', 'frasig*', 'sträv*', 'iskall*', 'ljummen', 'ljumma', 'fladdr*',
+  'skimr*', 'sprak*', 'porla*', 'bubbl*', 'slemmig*', 'sliskig*', 'kittlig*',
+  'mjuka', 'mjukt', 'varm choklad', 'stearin*', 'tindr*', 'mörkret',
+];
+
+// Ord som skapar en vändning eller kontrast.
+export const KONTRASTORD = ['men', 'fast', 'utom', 'förutom', 'trots', 'ändå', 'däremot', 'tvärtom'];
+
 // Allmänna skruvtips – sådant som regler inte kan mäta men som gör texten roligare.
 export const SKRUVTIPS = [
   'Vänd på det vardagliga: vad skulle boken själv säga om den fick skriva inbjudan?',
@@ -198,4 +290,10 @@ export const SKRUVTIPS = [
   'Läs texten högt. Låter den som du när du pratar med en besökare vid disken?',
   'Humor är som godis – lagom är gott, för mycket ger ont i magen.',
   'Skriv till en enda person. "Du som gillar deckare" träffar bättre än "alla intresserade".',
+  'Ofarligt regelbrott: ”Det enda stället där du får döma en bok efter omslaget.” Humor föds när något är lite fel – men helt ofarligt.',
+  'Tre-regeln: två saker bygger förväntan, den tredje bryter den. ”Ta med mormor, kompisen eller nallen.”',
+  'Överdriv något igenkännbart: ”Vi har så mycket pysselgrejer att en bibliotekarie försvann i garnkorgen.”',
+  'Börja mitt i en scen: ”Tre bibliotekarier, en limpistol och en gran som vägrar stå upp.”',
+  'Säg emot en myt: ”Nej, man behöver inte vara tyst på biblioteket. Inte på torsdagar i alla fall.”',
+  'Knyt ihop säcken: låt sista meningen blinka tillbaka till den första.',
 ];

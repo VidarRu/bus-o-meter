@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { analyze, LEVELS } from '../js/analyzer.js';
+import { analyze, LEVELS, splitSentences } from '../js/analyzer.js';
 
 const TORR = `Biblioteket arrangerar en föreläsning avseende lokalhistoria. Arrangemanget äger rum i hörsalen och är kostnadsfritt. Deltagare erhåller information om verksamheten i samband med föreläsningen. Ingen föranmälan krävs. Målgruppen för aktiviteten är vuxna som är i behov av fördjupade kunskaper inom området.`;
 
@@ -89,4 +89,62 @@ test('busig text utan anmärkningar får beröm', () => {
 Kom och häng med oss på sagostund i fredag. Vi läser, vi fnissar och vi bygger en jättedrake av kartong.
 Ta med mormor, kompisen eller nallen. Fika finns. Mums!`);
   assert.equal(r.tips[0].kind, 'praise');
+});
+
+// ---------- v2: trist text, intervall, inledning ----------
+
+const ADVENT = `I december fyller vi biblioteket med glitter, pyssel och magi! Skapa stjärnor och dekorationer, låt fantasin flöda och kanske vågar du kliva upp på scenen för att sjunga, spela, berätta eller bjuda på något helt eget!`;
+
+const slice = (text, r) => text.slice(r.start, r.end);
+
+test('textsnömos med superlativ hamnar högst i Fikarumsprat', () => {
+  const r = analyze(ADVENT);
+  assert.ok(r.score <= 50, `fick ${r.score}`);
+  assert.ok(r.tips.some((t) => /låt fantasin flöda/i.test(t.text)), 'saknar klyschtips');
+  assert.ok(r.tips.some((t) => /magi/i.test(t.text)), 'saknar superlativtips');
+});
+
+test('Fri entré, Välkomna! och Passar alla åldrar flaggas som klyschor', () => {
+  const r = analyze('Sagostund för de minsta. Fri entré. Passar alla åldrar. Välkomna!');
+  for (const fras of ['Fri entré', 'Passar alla åldrar', 'Välkomna']) {
+    assert.ok(r.tips.some((t) => t.text.includes(fras)), `saknar ${fras}`);
+  }
+});
+
+test('fråga i inledningen belönas', () => {
+  const r = analyze('Vad äter en bokdrake till frukost? Kom på sagostund och ta reda på det.');
+  assert.ok(r.signals.some((s) => s.label === 'Fråga i inledningen' && s.delta > 0));
+});
+
+test('platt inledning flaggas', () => {
+  const r = analyze('Under hela december månad kommer vi att ha en rad olika julaktiviteter för barn och vuxna här på biblioteket. Välkomna.');
+  assert.ok(r.signals.some((s) => s.label === 'Platt inledning'));
+});
+
+test('varje tips har intervall som pekar på rätt text, även med inledande mellanslag', () => {
+  const text = '\n  Erhålla en bok är trevligt.';
+  const r = analyze(text);
+  const tip = r.tips.find((t) => /erhålla/i.test(t.text));
+  assert.equal(slice(text, tip.ranges[0]), 'Erhålla');
+  for (const t of r.tips) assert.ok(Array.isArray(t.ranges));
+});
+
+test('lång mening markeras i sin helhet', () => {
+  const lång = Array.from({ length: 30 }, (_, i) => `ord${i}`).join(' ') + '.';
+  const text = `Hej du. ${lång}`;
+  const r = analyze(text);
+  const tip = r.tips.find((t) => /Mening 2/.test(t.text));
+  assert.equal(slice(text, tip.ranges[0]), lång);
+});
+
+test('splitSentences ger positioner', () => {
+  const text = 'Hej! Vad kul.\nNy rad';
+  const s = splitSentences(text);
+  assert.deepEqual(s.map((x) => text.slice(x.start, x.end)), ['Hej!', 'Vad kul.', 'Ny rad']);
+});
+
+test('konkreta detaljer och levande verb belönas', () => {
+  const r = analyze('Klockan 17 knastrar brasan och det doftar kanel. Smyg in och lyssna.');
+  assert.ok(r.signals.some((s) => s.label === 'Konkreta detaljer' && s.delta > 0));
+  assert.ok(r.signals.some((s) => s.label === 'Levande verb och sinnesord' && s.delta > 0));
 });
