@@ -83,3 +83,10 @@ test('statistik och LIX', () => {
   assert.equal(r.stats.sentences, 2);
   assert.equal(typeof r.stats.lix, 'number');
 });
+
+test('busig text utan anmärkningar får beröm', () => {
+  const r = analyze(`Psst! Gillar du drakar? 🐉
+Kom och häng med oss på sagostund i fredag. Vi läser, vi fnissar och vi bygger en jättedrake av kartong.
+Ta med mormor, kompisen eller nallen. Fika finns. Mums!`);
+  assert.equal(r.tips[0].kind, 'praise');
+});

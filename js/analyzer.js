@@ -308,6 +308,9 @@ export function analyze(text) {
   // Ett allmänt skruvtips, valt utifrån texten så att det byts när texten ändras.
   const general = { kind: 'general', text: SKRUVTIPS[allWords.length % SKRUVTIPS.length] };
 
-  const tips = [...dose, ...down, ...up, general];
+  const praise = dose.length + down.length + up.length === 0
+    ? [{ kind: 'praise', text: 'Inga lösa skruvar hittade! Texten har glimten i ögat – läs den högt för en kollega och njut av fnisset.' }]
+    : [];
+  const tips = [...praise, ...dose, ...down, ...up, general];
   return { score, level, signals, tips, stats, raw: sum };
 }
