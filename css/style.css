@@ -130,7 +130,8 @@ body {
 
 .matare {
   position: relative;
-  width: min(640px, 100%);
+  flex: 0 1 600px;
+  min-width: 0;
   padding: 18px 18px 62px;
   border-radius: 50% 50% 22px 22px / 62% 62% 22px 22px;
   background: var(--massing-grad);
@@ -159,6 +160,145 @@ body {
   60% { transform: rotate(-.5deg); }
 }
 
+/* Raden med mätare och spak */
+.matarrad {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(.6rem, 2.5vw, 2rem);
+  width: 100%;
+}
+
+/* ===== Spaken ===== */
+.spakhus {
+  position: relative;
+  flex: 0 0 auto;
+  display: grid;
+  justify-items: center;
+  gap: .4rem;
+}
+.spak {
+  --dragen: 0;           /* 0 = uppe, 1 = helt nere (sätts av app.js) */
+  --tryck: 0;            /* 0–1, hur länge man har hållit */
+  position: relative;
+  display: flex;
+  gap: 8px;
+  padding: 12px 12px 14px;
+  border: 0;
+  border-radius: 16px;
+  cursor: grab;
+  touch-action: none;
+  background:
+    radial-gradient(circle at 10px 10px, #ffe2a0 0 2px, #6a4415 3px, transparent 4px),
+    radial-gradient(circle at calc(100% - 10px) 10px, #ffe2a0 0 2px, #6a4415 3px, transparent 4px),
+    radial-gradient(circle at 10px calc(100% - 10px), #ffe2a0 0 2px, #6a4415 3px, transparent 4px),
+    radial-gradient(circle at calc(100% - 10px) calc(100% - 10px), #ffe2a0 0 2px, #6a4415 3px, transparent 4px),
+    var(--koppar-grad);
+  box-shadow: 0 0 0 3px var(--koppar-mork), 0 12px 24px rgba(0,0,0,.6), inset 0 3px 6px rgba(255,230,200,.5), inset 0 -8px 14px rgba(0,0,0,.35);
+}
+.spak:active { cursor: grabbing; }
+.spak:focus-visible { outline: 3px solid var(--glod); outline-offset: 4px; }
+.spak__schakt {
+  position: relative;
+  display: block;
+  width: 40px;
+  height: clamp(170px, 24vw, 250px);
+  border-radius: 20px;
+  background: linear-gradient(90deg, #120802, #3a1f0b 50%, #120802);
+  box-shadow: inset 0 4px 10px #000, 0 0 0 3px var(--massing), 0 0 0 5px #3a2208;
+}
+.spak__handtag {
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  width: 0;
+  height: 0;
+  transform: translateY(calc(var(--dragen) * (clamp(170px, 24vw, 250px) - 48px)));
+  transition: transform .45s cubic-bezier(.34, 1.56, .64, 1);
+}
+.spak.dras .spak__handtag { transition: none; }
+.spak__stang {
+  position: absolute;
+  left: -5px; top: 18px;
+  width: 10px; height: 26px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #6a4415, #f2cf7d, #6a4415);
+}
+.spak__knopp {
+  position: absolute;
+  left: -25px; top: -6px;
+  width: 50px; height: 34px;
+  border-radius: 50% / 60%;
+  background: radial-gradient(circle at 35% 30%, #ff9a8a, var(--rubin) 50%, #4a0b0e);
+  box-shadow: 0 4px 8px rgba(0,0,0,.6), inset 0 -3px 5px rgba(0,0,0,.4);
+}
+.spak__tryck {
+  position: relative;
+  display: block;
+  width: 14px;
+  border-radius: 7px;
+  overflow: hidden;
+  background: linear-gradient(90deg, rgba(255,255,255,.25), rgba(255,255,255,.05) 40%, rgba(0,0,0,.35));
+  box-shadow: inset 0 0 0 2px rgba(255,240,200,.4), 0 0 0 2px #3a2208;
+}
+.spak__tryckfyllning {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: calc(var(--tryck) * 100%);
+  background: linear-gradient(0deg, #ff5a00, var(--glod));
+  box-shadow: 0 0 12px #ff7b00;
+}
+.spak.trycker { animation: skaka .09s linear infinite; }
+@keyframes skaka {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(1px, -1px); }
+  75% { transform: translate(-1px, 1px); }
+}
+.spak.klar { box-shadow: 0 0 0 3px var(--koppar-mork), 0 0 30px 6px rgba(255,170,60,.7), inset 0 3px 6px rgba(255,230,200,.5); }
+.spak__etikett {
+  margin: 0;
+  text-align: center;
+  font: 700 .95rem/1.15 var(--serif);
+  color: #ffe3b0;
+  text-shadow: 0 1px 2px #000;
+}
+.spak__genvag { display: block; margin-top: .2rem; font: italic 400 .72rem var(--serif); color: #d8b27a; }
+.spak__pratbubbla {
+  position: absolute;
+  right: 0; top: -3.4rem;
+  width: 11rem;
+  margin: 0;
+  padding: .5rem .7rem;
+  border-radius: 10px;
+  font: italic .85rem var(--serif);
+  color: #2a1505;
+  background: var(--pergament);
+  box-shadow: 0 6px 14px rgba(0,0,0,.6);
+  animation: blink-in .2s ease-out;
+  z-index: 5;
+}
+.spak.vicka { animation: vicka .4s ease; }
+@keyframes vicka {
+  0%, 100% { transform: rotate(0); }
+  25% { transform: rotate(-4deg); }
+  75% { transform: rotate(4deg); }
+}
+
+/* Inaktuell mätning: texten har ändrats sedan spaken drogs */
+.panel--tips.inaktuell .pergament { filter: grayscale(.85) brightness(.85); opacity: .7; }
+.panel--tips.inaktuell .tips li { cursor: default; }
+.skylt.inaktuell { filter: grayscale(.6); }
+
+/* Anteckningar som går att peka på */
+.tips li.pekbar { cursor: pointer; border-radius: 6px; transition: background .15s; }
+.tips li.pekbar:hover, .tips li.pekbar:focus-visible, .tips li.pekbar.aktiv {
+  background: rgba(255, 170, 40, .22);
+  outline: none;
+}
+.tips__pekare { display: inline-block; margin-left: .35rem; font-size: .7rem; color: #9a6a2a; letter-spacing: .05em; }
+
 /* Nixie-räkneverk */
 .raknare {
   position: absolute;
@@ -184,13 +324,13 @@ body {
   position: absolute;
   top: 32%;
   height: 34px;
-  width: calc(50% - min(320px, 50%) + 40px);
+  width: calc((100% - 760px) / 2 + 2.5rem + 40px);
   background: var(--koppar-grad);
   box-shadow: inset 0 -6px 8px rgba(0,0,0,.35), 0 6px 10px rgba(0,0,0,.4);
   z-index: 1;
 }
 .ror--vanster { left: -2.5rem; border-radius: 0 6px 6px 0; }
-.ror--hoger { right: -2.5rem; border-radius: 6px 0 0 6px; }
+
 .ror::before, .ror::after {
   content: "";
   position: absolute; top: -6px;
@@ -287,6 +427,11 @@ body {
   .ror { display: none; }
 }
 @media (max-width: 480px) {
+  .spak__schakt { width: 26px; }
+  .spak { padding: 8px 8px 10px; gap: 5px; }
+  .spak__tryck { width: 10px; }
+  .spak__etikett { font-size: .8rem; }
+  .spak__pratbubbla { width: 9rem; top: -4rem; }
   .panel__rubrik { font-size: .8rem; letter-spacing: .08em; padding: .25rem .8rem; }
   .matare { padding-bottom: 50px; }
   .raknare__siffror { font-size: 1.25rem; }
@@ -324,49 +469,74 @@ body {
   background: var(--massing-grad);
   box-shadow: 0 0 0 2px #3a2208, 0 6px 14px rgba(0,0,0,.5);
 }
-textarea {
-  display: block;
-  width: 100%;
-  min-height: 15rem;
-  resize: vertical;
-  padding: .9rem 1rem;
-  border: 0;
+/* Textfältet: en genomskinlig textruta ovanpå ett spegellager där markeringarna ritas. */
+.falt {
+  position: relative;
   border-radius: 6px;
-  font: 1.05rem/1.55 var(--serif);
-  color: var(--blacket);
   background:
     linear-gradient(rgba(120,80,30,.08) 1px, transparent 1px) 0 .55rem / 100% 1.63rem,
     radial-gradient(ellipse at center, #fbf2dc, #ecdcb5);
   box-shadow: inset 0 3px 10px rgba(60,30,0,.45);
 }
+textarea, .spegel {
+  margin: 0;
+  padding: .9rem 1rem;
+  border: 0;
+  font: 1.05rem/1.55 var(--serif);
+  letter-spacing: normal;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  word-break: normal;
+  tab-size: 4;
+  scrollbar-gutter: stable;
+}
+textarea {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  min-height: 15rem;
+  resize: vertical;
+  overflow-y: auto;
+  border-radius: 6px;
+  color: var(--blacket);
+  background: transparent;
+}
+.spegel {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: transparent;
+  pointer-events: none;
+}
+.spegel mark {
+  color: transparent;
+  background: rgba(255, 160, 30, .5);
+  border-radius: 3px;
+  box-shadow: 0 0 0 2px rgba(230, 110, 0, .55);
+  animation: blink-in .25s ease-out;
+}
+@keyframes blink-in { from { background: rgba(255, 200, 60, 0); box-shadow: 0 0 0 6px rgba(230,110,0,0); } }
 textarea:focus-visible { outline: 3px solid var(--glod); outline-offset: 2px; }
 textarea::placeholder { color: #8a6a44; font-style: italic; }
 
 .raknare-rad { margin: .5rem .2rem 0; font-size: .85rem; color: #e2c48c; font-style: italic; }
+.genvag-tips { margin: .3rem .2rem 0; font-size: .8rem; color: #cfae78; }
+kbd {
+  font: 600 .75rem var(--mono);
+  padding: .05rem .35rem;
+  border-radius: 4px;
+  color: #2a1505;
+  background: var(--massing-grad);
+  box-shadow: 0 1px 0 #3a2208;
+}
+.panel__hjalp { margin: -.6rem 0 .7rem; font-size: .82rem; font-style: italic; color: #d9bd8a; text-align: center; }
 
 .reglage {
   display: flex; align-items: center; gap: 1rem;
   margin-top: .8rem;
   flex-wrap: wrap;
 }
-
-/* Vridspaken */
-.spak {
-  display: flex; align-items: center; gap: .4rem;
-  padding: .2rem .9rem .2rem .2rem;
-  border: 0; border-radius: 14px;
-  cursor: pointer;
-  font: 700 1.05rem var(--serif);
-  color: #fff3d6;
-  background: linear-gradient(180deg, #4a2610, #26120a);
-  box-shadow: 0 0 0 2px var(--massing), 0 6px 14px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,220,180,.25);
-}
-.spak svg { width: 74px; height: 74px; }
-.spak__arm { transform-origin: 60px 92px; transform: rotate(-32deg); transition: transform .35s cubic-bezier(.5, -0.4, .5, 1.4); }
-.spak:hover .spak__arm { transform: rotate(-24deg); }
-.spak.drar .spak__arm { transform: rotate(34deg); }
-.spak:focus-visible { outline: 3px solid var(--glod); outline-offset: 3px; }
-.spak__text { text-shadow: 0 1px 2px #000; }
 
 .knappar { display: flex; flex-wrap: wrap; gap: .5rem; }
 .massingsknapp {
@@ -445,7 +615,12 @@ textarea::placeholder { color: #8a6a44; font-style: italic; }
 .fot a { color: var(--glod); }
 .fot p { margin: .4rem 0; }
 
+/* Pekskärmar har inget Ctrl+Enter */
+@media (hover: none) {
+  .genvag-tips, .spak__genvag { display: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .visare-gung, .anga { animation: none !important; }
+  .visare-gung, .anga, .spak.trycker, .spak.vicka { animation: none !important; }
   .visare, .spak__arm, .ror__ventil { transition-duration: .01s; }
 }
